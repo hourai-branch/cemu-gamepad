@@ -16,12 +16,12 @@ namespace
 	};
 	// (right and towards-the-player swapped from what was inferred: on a real GamePad, tilting it forward came out
 	// as a tilt to the left)
-	Axis kAccelAxes[3] = {{1, 1.0f}, {2, -1.0f}, {0, -1.0f}};
+	Axis kAccelAxes[3] = {{1, -1.0f}, {2, -1.0f}, {0, -1.0f}};
 
 	// The gyroscope before it is calibrated: libdrc's order roll (about the top-bottom axis), yaw (about the screen's
 	// normal), pitch (about the left-right axis), with the signs of a right-handed frame. INFERRED, as is the scale
 	// (raw units per degree a second: a 16-bit +-2000 dps sensor's). Calibrate() measures both.
-	Axis kGyroAxes[3] = {{0, -1.0f}, {1, 1.0f}, {2, 1.0f}}; // (swapped as the accelerometer's)
+	Axis kGyroAxes[3] = {{0, -1.0f}, {1, -1.0f}, {2, -1.0f}}; // (swapped as the accelerometer's)
 	constexpr float kDefaultGyroRawPerDegree = 16.4f;
 
 	constexpr float kDegToRad = 0.0174532925f;
