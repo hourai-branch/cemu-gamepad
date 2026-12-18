@@ -108,7 +108,9 @@ void WiiUGamePadMotion::Feed(const int accel[3], const int gyro[3], float dt)
 	}
 	else
 		GyroDefault(r, g);
-	m_handler.processMotionSample(dt, g[0], -g[1], -g[2], -a[0], a[1], a[2]);
+
+	// For Some Reason The original maintainer just let claude slop loose and now we have kAccelAxes, but for some reason it does nothing. I suspect THIS DATA HERE is data that actually fucking matters to cemu.
+	m_handler.processMotionSample(dt, -g[0], -g[1], -g[2], a[0], a[1], a[2]);
 }
 
 // The gyroscope against gravity: while the GamePad turns, the gravity vector the accelerometer sees turns the other
